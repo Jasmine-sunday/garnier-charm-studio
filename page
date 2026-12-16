@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>G×U · Charm Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#191919;font:14px Arial,sans-serif;display:grid;grid-template-columns:1fr clamp(410px,37vw,590px);height:100dvh}button,input{font:inherit;color:inherit}button{border:1px solid #ddd;background:white;border-radius:100px;padding:12px 19px;font-weight:600;cursor:pointer;transition:background .15s}button:hover{background:#eee}button:disabled{opacity:.35;pointer-events:none}
+aside{position:relative;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 39%,white 8%,var(--wash,#ffdae6) 164%)}header,footer,.bar,.actions,.line,label,.views,#dots{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:22px 4%;display:grid;grid-template-columns:1fr auto 1fr}#logo{width:66px;display:block;border-radius:50%}header button,.views{box-shadow:0 3px 14px #0001;border:0}#save{justify-self:end}#spin{justify-self:start}#spin:before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;background:#aaa;border-radius:50%}#spin[aria-pressed=true]:before{background:#32b37f}
+#stage{position:relative;flex:1;min-height:0}canvas{position:absolute;inset:0}#stage:before{content:'';position:absolute;bottom:2%;left:31%;width:38%;height:5%;background:radial-gradient(ellipse,#30213229,transparent 68%);filter:blur(7px)}
+.views{align-self:center;background:white;border-radius:50px;padding:6px;gap:1px;margin:12px 0 24px}.views button{border:0;padding:10px 15px;font-size:13px}
+main{display:flex;flex-direction:column;min-height:0;min-width:0;background:white;border-left:1px solid #eee}
+.bar{padding:24px 6% 12px}small{color:#848484;letter-spacing:1.5px;font-weight:700}.actions button{width:35px;height:35px;padding:0;font:24px/1 Arial}
+nav{display:flex;overflow:auto;scrollbar-width:none;gap:7px;padding:4px 6% 18px;border-bottom:1px solid #eee;flex:none}nav button{white-space:nowrap;border:none;background:#f5f5f5;color:#555;padding:10px 15px}
+nav button[aria-pressed=true],.views button[aria-pressed=true],#next{background:#171717;color:white}
+article{flex:1;overflow:auto;padding:26px 6%}h2{font-size:clamp(24px,2vw,32px);letter-spacing:-1px;margin:0 0 8px}p{color:#707070;line-height:1.5;margin:0}#detail{font-size:16px}
+:is(#options,#materials){display:grid;grid-template-columns:repeat(3,1fr);gap:30px 6px;margin-top:30px}
+:is(#options,#materials) button{display:flex;align-items:center;flex-direction:column;gap:14px;background:none;border:0;padding:5px;color:#555;font-weight:400;line-height:1.35;border-radius:10px}
+i{width:clamp(56px,6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0001;display:block}:is(#options,#materials) button:hover i{outline:2px solid #bbb;outline-offset:3px}:is(#options,#materials) button[aria-pressed=true]{font-weight:bold;color:#111}:is(#options,#materials) button[aria-pressed=true] i{outline:2px solid #111;outline-offset:4px}
+footer{padding:18px 6%;background:#fafafa;border-top:1px solid #eee}#dots{gap:6px}b{display:block;border-radius:9px;width:7px;height:7px;background:#ccc}b.on{width:22px;background:#171717}
+section{margin-top:26px}label{justify-content:start;font-weight:bold}output{margin-left:auto}input{min-width:0;flex:1;padding:12px;border-radius:10px;background:#f8fafb;color:#263238;border:1px solid #dce2e5;font-size:16px}.line{margin:12px 0}
+@media(max-width:850px){body{grid-template-columns:100%;grid-template-rows:45% 55%;min-height:650px}header{padding:7px 12px}#logo{width:40px}header button,.views button{padding:8px 10px;font-size:11px}.views{margin:3px 0 9px;padding:4px}.bar{padding:8px 5% 5px}nav{padding:4px 5% 10px;font-size:12px}nav button{padding:8px 12px}article{padding:12px 5%}h2{font-size:21px;margin-bottom:3px}#detail{font-size:13px}:is(#options,#materials){gap:10px 4px;margin-top:11px}:is(#options,#materials) button{font-size:12px;gap:7px}i{width:39px}footer{padding:9px 5%}footer button{padding:10px 14px;font-size:13px}.actions button{height:29px;width:29px}section{margin-top:12px}}
+#finishPanel{border-top:1px solid #eee;margin-top:22px;padding-top:18px}
+article:has(#finishPanel:not([hidden])) :is(#options,#materials){margin-top:18px;row-gap:16px}
+article:has(#finishPanel:not([hidden])) i{width:clamp(36px,7vh,62px)}
+@media(max-width:760px){#finishPanel{margin-top:12px;padding-top:9px}article:has(#finishPanel:not([hidden])) :is(#options,#materials){margin-top:9px;row-gap:5px}article:has(#finishPanel:not([hidden])) i{width:30px}}
+#custom::placeholder{color:#768088}#custom:focus{outline:2px solid #87b5a2;outline-offset:1px}</style>
+<aside><header><button id=spin>360° Spin</button><img id=logo alt="G×U"><button id=save>Download GLB ↓</button></header>
+<div id=stage></div><div class=views><button data-view=front>Front</button><button data-view=studio>3/4 Studio</button><button data-view=back>Back ID</button><button id=whole>Full bag</button><button id=closeup>Charm detail</button></div></aside>
+<main><div class=bar><small id=progress></small><div class=actions><button id=left aria-label="Previous step">‹</button><button id=right aria-label="Next step">›</button></div></div><nav id=tabs aria-label="Design steps"></nav>
+<article><h2 id=title></h2><p id=detail></p><div id=options></div><section id=finishPanel><h2>Material</h2><div id=materials></div></section>
+<section hidden id=editor><label for=custom>Product name · <span id=method></span><output id=count></output></label><div class=line><input id=custom autocomplete=off><button id=clear>Clear</button></div><p>Up to 12 characters. Clear restores the product name. “Collector Bag Charm” stays fixed.</p></section></article>
+<footer><button id=prev>Previous</button><div id=dots></div><button id=next>Next Part</button></footer></main>
+<style>
+[hidden],body:not(.mixing) :is(#whole,#closeup),.mixing [data-view]{display:none!important}
+.mixing aside{background:radial-gradient(ellipse at 50% 35%,#fff,#eeede9)}
+#mix small{display:block;margin-bottom:10px}#mix h3{margin:22px 0 10px;font-size:17px}
+#bags,#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#mix article button{position:relative;background:#f7f7f6;border:1px solid transparent;border-radius:14px;padding:8px 2px;font:500 12px Arial;display:grid;justify-items:center;align-content:start;gap:6px}
+#mix article button:hover{background:#efefec}
+#mix article button[aria-pressed=true]{border-color:#171717;background:#fff;box-shadow:0 0 0 1px #171717}
+#tray button[aria-pressed=true]:after{content:"✓";position:absolute;right:4px;top:4px;background:#171717;color:white;border-radius:50%;width:16px;line-height:16px}
+#spots{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:7px}#mix article #spots button{border-radius:24px;padding:10px 0}#mix article #spots button[aria-pressed=true]{background:#171717;color:white}.clip{height:20px;position:relative;margin-bottom:-8px}.clip svg{height:20px}#tray img{height:52px;width:90%;object-fit:contain}#bags svg{height:44px;width:58px}
+#mix p{font-size:13px;margin-bottom:14px}#editCharm{background:#171717;color:white}
+#total{float:right;color:#686966;font-size:14px}
+@media(max-width:850px){#mix article{padding:14px}#mix h3{margin-top:12px}#tray img{height:48px}#mix small{display:none}}
+</style>
+<main hidden id=mix><article><small>G×U COLLECTION</small><h2>Mix &amp; Match Studio</h2>
+<p>Your custom charm stays on every bag.</p><div id=bags></div>
+<h3>Attachment spot</h3><div id=spots></div><h3>Charm tray <span id=total aria-live=polite></span></h3><p>Pick a spot from left to right, then tap up to three charms to hang together. Tap again to remove.</p><div id=tray></div></article>
+<footer><button id=resetTray>Clear extras</button><button id=editCharm>← Edit charm</button></footer></main>
