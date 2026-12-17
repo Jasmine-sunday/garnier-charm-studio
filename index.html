@@ -19,11 +19,12 @@ section{margin-top:26px}label{justify-content:start;font-weight:bold}output{marg
 article:has(#finishPanel:not([hidden])) :is(#options,#materials){margin-top:18px;row-gap:16px}
 article:has(#finishPanel:not([hidden])) i{width:clamp(36px,7vh,62px)}
 @media(max-width:760px){#finishPanel{margin-top:12px;padding-top:9px}article:has(#finishPanel:not([hidden])) :is(#options,#materials){margin-top:9px;row-gap:5px}article:has(#finishPanel:not([hidden])) i{width:30px}}
+#clips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#clips button{padding:8px 1px;border-radius:12px;font-size:12px}#clips svg{display:block;margin:auto auto 6px;height:44px}#clips [aria-pressed=true]{background:#f4f4f4;border-color:#171717}#clipPanel h3{margin:18px 0 0;border-top:1px solid #eee;padding-top:16px}#clipPanel:not([hidden])+#options{margin-top:12px;row-gap:10px}#clipPanel:not([hidden])+#options i{width:36px}
 #custom::placeholder{color:#768088}#custom:focus{outline:2px solid #87b5a2;outline-offset:1px}</style>
 <aside><header><button id=spin>360° Spin</button><img id=logo alt="G×U"><button id=save>Download GLB ↓</button></header>
 <div id=stage></div><div class=views><button data-view=front>Front</button><button data-view=studio>3/4 Studio</button><button data-view=back>Back ID</button><button id=whole>Full bag</button><button id=closeup>Charm detail</button></div></aside>
 <main><div class=bar><small id=progress></small><div class=actions><button id=left aria-label="Previous step">‹</button><button id=right aria-label="Next step">›</button></div></div><nav id=tabs aria-label="Design steps"></nav>
-<article><h2 id=title></h2><p id=detail></p><div id=options></div><section id=finishPanel><h2>Material</h2><div id=materials></div></section>
+<article><h2 id=title></h2><p id=detail></p><section id=clipPanel hidden><div id=clips></div><h3>Dangle charm</h3></section><div id=options></div><section id=finishPanel><h2>Material</h2><div id=materials></div></section>
 <section hidden id=editor><label for=custom>Product name · <span id=method></span><output id=count></output></label><div class=line><input id=custom autocomplete=off><button id=clear>Clear</button></div><p>Up to 12 characters. Clear restores the product name. “Collector Bag Charm” stays fixed.</p></section></article>
 <footer><button id=prev>Previous</button><div id=dots></div><button id=next>Next Part</button></footer></main>
 <style>
@@ -35,10 +36,10 @@ article:has(#finishPanel:not([hidden])) i{width:clamp(36px,7vh,62px)}
 #mix article button:hover{background:#efefec}
 #mix article button[aria-pressed=true]{border-color:#171717;background:#fff;box-shadow:0 0 0 1px #171717}
 #tray button[aria-pressed=true]:after{content:"✓";position:absolute;right:4px;top:4px;background:#171717;color:white;border-radius:50%;width:16px;line-height:16px}
-#spots{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:7px}#mix article #spots button{border-radius:24px;padding:10px 0}#mix article #spots button[aria-pressed=true]{background:#171717;color:white}.clip{height:20px;position:relative;margin-bottom:-8px}.clip svg{height:20px}#tray img{height:52px;width:90%;object-fit:contain}#bags svg{height:44px;width:58px}
+#spots{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:7px}#mix article #spots button{border-radius:24px;padding:10px 0}#mix article #spots button[aria-pressed=true]{background:#171717;color:white}.clip{height:20px;position:relative;margin-bottom:-8px}.clip svg{height:20px}#tray img{height:104px;width:90%;object-fit:contain}#bags svg{height:44px;width:58px}
 #mix p{font-size:13px;margin-bottom:14px}#editCharm{background:#171717;color:white}
 #total{float:right;color:#686966;font-size:14px}
-@media(max-width:850px){#mix article{padding:14px}#mix h3{margin-top:12px}#tray img{height:48px}#mix small{display:none}}
+@media(max-width:850px){#mix article{padding:14px}#mix h3{margin-top:12px}#tray img{height:96px}#mix small{display:none}}
 </style>
 <main hidden id=mix><article><small>G×U COLLECTION</small><h2>Mix &amp; Match Studio</h2>
 <p>Your custom charm stays on every bag.</p><div id=bags></div>
