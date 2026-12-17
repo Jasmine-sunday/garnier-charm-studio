@@ -36,10 +36,10 @@ article:has(#finishPanel:not([hidden])) i{width:clamp(36px,7vh,62px)}
 #mix article button:hover{background:#efefec}
 #mix article button[aria-pressed=true]{border-color:#171717;background:#fff;box-shadow:0 0 0 1px #171717}
 #tray button[aria-pressed=true]:after{content:"✓";position:absolute;right:4px;top:4px;background:#171717;color:white;border-radius:50%;width:16px;line-height:16px}
-#spots{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:7px}#mix article #spots button{border-radius:24px;padding:10px 0}#mix article #spots button[aria-pressed=true]{background:#171717;color:white}.clip{height:20px;position:relative;margin-bottom:-8px}.clip svg{height:20px}#tray img{height:104px;width:90%;object-fit:contain}#bags svg{height:44px;width:58px}
+#spots{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:7px}#mix article #spots button{border-radius:24px;padding:10px 0}#mix article #spots button[aria-pressed=true]{background:#171717;color:white}.clip{height:20px;position:relative;margin-bottom:-8px}.clip svg{height:20px}#tray img{height:52px;width:90%;object-fit:contain}#bags svg{height:44px;width:58px}
 #mix p{font-size:13px;margin-bottom:14px}#editCharm{background:#171717;color:white}
 #total{float:right;color:#686966;font-size:14px}
-@media(max-width:850px){#mix article{padding:14px}#mix h3{margin-top:12px}#tray img{height:96px}#mix small{display:none}}
+@media(max-width:850px){#mix article{padding:14px}#mix h3{margin-top:12px}#tray img{height:48px}#mix small{display:none}}
 </style>
 <main hidden id=mix><article><small>G×U COLLECTION</small><h2>Mix &amp; Match Studio</h2>
 <p>Your custom charm stays on every bag.</p><div id=bags></div>

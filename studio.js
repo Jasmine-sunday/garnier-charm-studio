@@ -149,7 +149,7 @@ export function fitting(scene,$,frame){
     const art=state.obj.children[2];
     state.obj.children[3].visible=long;
     art.position.y=long?-.513:-.218;
-    art.scale.setScalar(list.length===3?.78:list.length===2?.91:1);
+    state.obj.scale.setScalar(.5);art.scale.setScalar(list.length===3?.78:list.length===2?.91:1);
     state.rest=offset*(list.length===2?.57:.46);
     state.depth=(i>=16?.18:.05)+.13*j+(n===0?.35:0);
     state.obj.position.set(spots[n]+offset*.047,.744+Math.abs(offset)*.014,.876+offset*.025);
