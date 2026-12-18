@@ -68,7 +68,7 @@ function toggleStudio(on){
  mixing=on;document.body.classList.toggle('mixing',on);
  document.querySelector('main').hidden=on;$('mix').hidden=!on;
  $('save').textContent=on?'Charm GLB ↓':'Download GLB ↓';
- if(on){oldEnv=scene.environment;scene.environment=room;detailMode=false;fittingRoom.enter(model)}
+ if(on){oldEnv=scene.environment;scene.environment=oldEnv===room?room:oldEnv;detailMode=false;fittingRoom.enter(model)}
  else{fittingRoom.leave(model);scene.environment=oldEnv;pose('back');ui()}
 }
 $('editCharm').onclick=()=>toggleStudio(false);
